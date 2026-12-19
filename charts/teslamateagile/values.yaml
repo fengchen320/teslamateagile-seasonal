@@ -1,0 +1,48 @@
+image:
+  repository: ghcr.io/amyjeanes/teslamateagile
+  tag: v1.23.0@sha256:5e6b18c1bec197ea2afdcc5feafc876c3eb0040f168e985fd2031c2371abdf1d
+  pullPolicy: IfNotPresent
+resources:
+  requests:
+    cpu: 15m
+    memory: 128Mi
+  limits:
+    memory: 128Mi
+database: {}
+  # host: database
+  # name: teslamate
+  # user: teslamate
+  # pass: teslamate
+  # port: 5432
+updateIntervalSeconds: 300
+# geofenceId: 1
+energyProvider: changeme
+debug:
+  enabled: false
+# feePerKilowattHour: 0.25
+# lookbackDays: 7
+# phases: 1
+octopus: {}
+  # regionCode: A
+tibber: {}
+  # accessToken: abc123
+fixedPrice: {}
+  # timeZone: Europe/London
+  # prices:
+  # - 00:30-04:30=0.05
+  # - 04:30-00:30=0.15
+awattar: {}
+  # vatMultiplier: abc123 
+energinet: {}
+  # region: XXXXX
+  # currency: DKK
+  # vat: 1.25
+  # fixedPrices:
+  #   timeZone: Europe/London
+  #   prices:
+  #   - 00:30-04:30=0.05
+  #   - 04:30-00:30=0.15
+homeAssistant: {}
+  # baseUrl: http://homeassistant.local:8123
+  # accessToken: abc123
+  # entityId: input_number.energy_price

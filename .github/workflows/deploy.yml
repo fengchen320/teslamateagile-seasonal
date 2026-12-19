@@ -1,0 +1,33 @@
+name: Deploy
+on:
+  workflow_dispatch: {}
+jobs:
+  deploy:
+    if: false # Upstream deployment disabled in this fork
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+    
+    - name: Connect to Kubernetes
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/connect-k8s@cc7f2f22e571fec8f277af6d472ac36c870ede67 # main
+      with:
+        kubeconfig: "${{ secrets.KUBECONFIG }}"
+        hostname: "${{ vars.KUBERNETES_API_HOSTNAME }}"
+        serviceTokenId: ${{ vars.CLOUDFLARE_TUNNEL_SERVICE_TOKEN_ID }}
+        serviceTokenSecret: ${{ secrets.CLOUDFLARE_TUNNEL_SERVICE_TOKEN_SECRET }}
+
+    - run: echo "${{ secrets.ABYSS_VALUES_FILE }}" | base64 --decode > abyss.values.yaml
+        
+    - name: Install TeslaMateAgile
+      run: |
+        helm upgrade --install --wait --atomic \
+          teslamateagile ./charts/teslamateagile \
+          --namespace default \
+          --values abyss.values.yaml \
+          --set image.tag=edge \
+          --set image.pullPolicy=Always
+
+    - name: Disconnect from Kubernetes
+      if: always()
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/disconnect-k8s@cc7f2f22e571fec8f277af6d472ac36c870ede67 # main
